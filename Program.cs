@@ -18,6 +18,7 @@
  * 1.0       11/18/2026  Initial prototype
  **************************************************************/
 
+
 using static System.Console;
 using static System.IO.File;
 
@@ -25,6 +26,7 @@ namespace AvatarBattleArena
 {
     class BattleSystem
     {
+
         /*
 		 * Controls avatar selection, battle execution,
 		 * and the option to play additional battles.
@@ -36,7 +38,8 @@ namespace AvatarBattleArena
             bool keepPlaying = true;
             bool avatarOneStarts = true;
             int menuChoice;
-
+            int matchNumber = 0;
+            WriteLine(Directory.GetCurrentDirectory());
             WriteLine(
                 "================================\n" +
                 "       AVATAR BATTLE ARENA      \n" +
@@ -48,10 +51,13 @@ namespace AvatarBattleArena
 
             while (keepPlaying)
             {
+                matchNumber++;
+
                 RunBattle(
                     avatarOne,
                     avatarTwo,
-                    avatarOneStarts
+                    avatarOneStarts,
+                    matchNumber
                 );
 
                 //Each time a battle ends, the program switches which avatar gets to go first next time.
@@ -268,7 +274,8 @@ namespace AvatarBattleArena
         static void RunBattle(
             string[] avatarOne,
             string[] avatarTwo,
-            bool avatarOneStarts)
+            bool avatarOneStarts,
+            int matchNumber)
         {
             const int MaximumExchanges = 7;
 
@@ -301,7 +308,11 @@ namespace AvatarBattleArena
             WriteLine(
                 "\n================================\n" +
                 "          BATTLE BEGINS!        \n" +
+                "================================\n" +
+                "               MATCH #" + matchNumber + "\n" +
+                "   " + names[0] + "  vs. " + names[1] + "\n" +
                 "================================"
+
             );
 
             DisplayAvatar(avatarOne);
